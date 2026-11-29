@@ -52,3 +52,11 @@ Explicação de cada sistema (diagrama, equações, derivação, o que observar 
 - `simulador.py`: interface (RadioButtons, Sliders, Buttons, gráficos), só chama `formulas.py`.
 - `docs/`: explicação em Markdown de cada sistema.
 - `relatorio.md`: relatório da atividade.
+
+## Versão web
+
+A pasta `web/` tem o mesmo simulador em JavaScript puro, sem dependências: as funções de
+`web/js/formulas.js` são as mesmas do `formulas.py`. Basta abrir `web/index.html` no navegador.
+
+Site: https://caua2006.github.io/newton-aplicacoes/ (publicado da pasta `web/` pelo workflow em
+`.github/workflows/pages.yml`; em Settings > Pages, a fonte é **GitHub Actions**).

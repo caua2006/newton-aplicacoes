@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leis de Newton — ADO 2</title>
+  <meta name="description" content="Simulador interativo de Leis de Newton e aplicações: plano inclinado, força centrípeta e força de arrasto (ADO 2, Física: Práticas Extensivas).">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <h1>Leis de Newton e aplicações</h1>
+    <p class="subtitulo">Plano inclinado, força centrípeta e força de arrasto. Sem integração numérica:
+      tudo usa as fórmulas fechadas avaliadas ao longo do tempo.</p>
+  </header>
+
+  <main class="layout">
+    <aside class="lateral">
+      <section class="superficie" aria-labelledby="titulo-sistema">
+        <h2 id="titulo-sistema">Sistema</h2>
+        <fieldset class="opcoes" id="sistemas">
+          <legend class="visualmente-oculto">Escolha o sistema</legend>
+          <label class="opcao"><input type="radio" name="sistema" value="plano" checked> Plano inclinado com atrito e tração</label>
+          <label class="opcao"><input type="radio" name="sistema" value="centripeta"> Força centrípeta</label>
+          <label class="opcao"><input type="radio" name="sistema" value="arrasto"> Força de arrasto</label>
+        </fieldset>
+
+        <div class="bloco" id="bloco-modo" hidden>
+          <h3>Modo</h3>
+          <fieldset class="opcoes" id="modos"></fieldset>
+        </div>
+
+        <div class="bloco">
+          <h3>Parâmetros</h3>
+          <div class="controles" id="controles"></div>
+        </div>
+
+        <div class="botoes">
+          <button id="btn-limpar" type="button" class="secundario">Limpar comparações</button>
+          <button id="btn-padrao" type="button" class="secundario">Restaurar padrão</button>
+        </div>
+        <p class="nota">Ao soltar um slider, o valor anterior fica tracejado nos gráficos
+          (o mais recente em laranja) e aparece na coluna “antes”.</p>
+      </section>
+
+      <section class="superficie" aria-labelledby="titulo-resultados">
+        <h2 id="titulo-resultados">Resultados</h2>
+        <table class="tabela">
+          <thead>
+            <tr><th scope="col">Grandeza</th><th scope="col" class="col-antes" id="th-antes" hidden>antes</th><th scope="col">agora</th></tr>
+          </thead>
+          <tbody id="resultados"></tbody>
+        </table>
+      </section>
+    </aside>
+
+    <div class="conteudo">
+      <section class="superficie" aria-labelledby="titulo-a">
+        <div class="cabecalho"><h2 id="titulo-a"></h2></div>
+        <canvas id="grafico-a" class="grafico" role="img" aria-label="Primeiro gráfico do sistema escolhido"></canvas>
+      </section>
+      <section class="superficie" aria-labelledby="titulo-b">
+        <div class="cabecalho"><h2 id="titulo-b"></h2></div>
+        <canvas id="grafico-b" class="grafico" role="img" aria-label="Segundo gráfico do sistema escolhido"></canvas>
+      </section>
+    </div>
+  </main>
+
+  <footer class="rodape">
+    <p>ADO 2 · Física: Práticas Extensivas</p>
+    <p>Cauã Carvalho de Oliveira, Pedro Henrique Patricio, João Pedro Moz e Rafael Pascual</p>
+  </footer>
+
+  <script src="js/grafico.js"></script>
+  <script src="js/formulas.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
